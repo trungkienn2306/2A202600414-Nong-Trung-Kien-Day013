@@ -1,0 +1,23 @@
+service: day13-observability-lab
+window: 28d
+slis:
+  latency_p95_ms:
+    objective: 3000
+    target: 99.5
+    unit: ms
+    note: P95 latency must stay below 3000ms for 99.5% of the rolling 28-day window.
+  error_rate_pct:
+    objective: 2
+    target: 99.0
+    unit: percent
+    note: Less than 2% of all requests may return HTTP 5xx errors.
+  daily_cost_usd:
+    objective: 2.5
+    target: 100.0
+    unit: USD/day
+    note: Total token cost must not exceed $2.50 per calendar day.
+  quality_score_avg:
+    objective: 0.75
+    target: 95.0
+    unit: score [0-1]
+    note: Heuristic quality score averaged over all requests; must stay above 0.75.
